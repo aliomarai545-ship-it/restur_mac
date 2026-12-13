@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:restur_mac/feature/home/presentation/data/cart_data.dart';
+import 'package:restur_mac/feature/home/presentation/models/item_models.dart';
 import 'package:restur_mac/feature/home/presentation/view/my_cart.dart';
 import 'package:restur_mac/feature/home/presentation/widget/card_dishes.dart';
 import 'package:restur_mac/shared/styles/manger_styles.dart';
@@ -38,7 +38,7 @@ class _HomeViewState extends State<HomeView> {
                   Spacer(),
                   Icon(Icons.notifications_none,color: Colors.orange,),
                   IconButton(onPressed: (){
-                    Navigator.push(context,MaterialPageRoute(builder: (context)=>MyCart(itemss: CartData.myItems,))
+                    Navigator.push(context,MaterialPageRoute(builder: (context)=>MyCart(itemss: items,))
           );
                   },
                    icon: Icon(Icons.shopping_cart_outlined,color: Colors.orange,))

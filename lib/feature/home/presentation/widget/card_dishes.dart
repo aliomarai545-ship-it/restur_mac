@@ -23,7 +23,9 @@ class CardDidhes extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         return InkWell(
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => ItemDetails(item: items[index]),)),
+          
+          onTap: () =>
+           Navigator.push(context, MaterialPageRoute(builder: (context) => ItemDetails(item: items[index]),)),
           child: Card(
             color: Colors.white,
             child: Padding(

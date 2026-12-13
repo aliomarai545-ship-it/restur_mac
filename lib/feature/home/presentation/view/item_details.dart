@@ -15,8 +15,7 @@ class ItemDetails extends StatefulWidget {
 }
 
 class _ItemDetailsState extends State<ItemDetails> {
-  
-
+  int selectedCount = 1;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,12 +73,22 @@ class _ItemDetailsState extends State<ItemDetails> {
           Text('\$ ${widget.item.price.toString()}',style: MangerStyles.textstyle18,),
           Text(widget.item.description ,style: MangerStyles.textstyle12,),
           SizedBox(height: 20,),
-          ContanerAddAndRemove(item: widget.item,),
+           ContanerAddAndRemove(
+      item: widget.item,
+      onCountChanged: (value) {
+        setState(() {
+          selectedCount = value;
+        });
+      },
+    ),
           SizedBox(height: 20,),
           Text('Add-Ons',style: MangerStyles.textstyle16,),
           CheckBox(),
           SizedBox(height: 20,),
-          Center(child: WidgetButtom(item: widget.item,))
+          Center(child:  WidgetButtom(
+      item: widget.item,
+      count: selectedCount,
+    ),)
 
           
 

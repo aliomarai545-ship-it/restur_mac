@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:restur_mac/feature/home/presentation/data/cart_data.dart';
 import 'package:restur_mac/feature/home/presentation/models/item_models.dart';
 import 'package:restur_mac/feature/home/presentation/view/home_view.dart';
-import 'package:restur_mac/feature/home/presentation/widget/add_remov.dart';
 import 'package:restur_mac/shared/styles/manger_styles.dart';
 
 class MyCart extends StatefulWidget {
@@ -32,9 +32,9 @@ class _MyCartState extends State<MyCart> {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: ListView.builder(
-          itemCount: widget.itemss.length,
+          itemCount: CartData.myItems.length,
           itemBuilder: (context, index) {
-            final item =widget.itemss[index];
+            final item =CartData.myItems[index];
             return Column(
             children: [
               
@@ -46,7 +46,7 @@ class _MyCartState extends State<MyCart> {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadiusGeometry.circular(10),
-                        child: Image.asset(item.image,
+                        child: Image.asset(item.items.image,
                         width: 120,
                         
                         ),
@@ -54,16 +54,19 @@ class _MyCartState extends State<MyCart> {
                       SizedBox(width: 12,),
                       Column(
                         children: [
-                          Text(item.title,style: MangerStyles.textstyle16,),
-                          Text('\$ ${item.price.toString()}',style: MangerStyles.textstyle14,),
-                           ContanerAddAndRemove(item: item,)
+                          Text(item.items.title,style: MangerStyles.textstyle16,),
+                          Text('\$ ${item.items.price.toString()}',style: MangerStyles.textstyle14,),
+                           Text(
+  'Quantity: ${item.count}',
+  style: MangerStyles.textstyle14,
+)
                         ],
                       ),
                       Spacer(),
                        IconButton(
               onPressed: () {
                 setState(() {
-                  widget.itemss.removeAt(index);
+                  CartData.myItems.removeAt(index);
                 });
               },
               icon: Icon(
