@@ -31,7 +31,8 @@ class _WidgetButtomState extends State<WidgetButtom> {
         CartData.additem(widget.item, widget.count);
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Added to Cart')),
+          
+          const SnackBar(content: Text('Added to Cart'),backgroundColor: Colors.orange,),
         );
       },
       child: Text(
